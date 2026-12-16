@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TruthCheck AI - an educational news credibility analysis tool." />
+  <title>TruthCheck AI | News Credibility Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="TruthCheck home">
+        <span class="brand-mark">T</span>
+        <span>truthcheck<span class="brand-dot">.</span><small>NEWS INTELLIGENCE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="analyzer"><span>⌕</span> News analyzer</button>
+      <button class="nav-item" data-view="history"><span>◷</span> Analysis history</button>
+      <div class="side-label learn-label">LEARN</div>
+      <button class="nav-item" data-view="guide"><span>ⓘ</span> How it works</button>
+      <div class="sidebar-bottom">
+        <div class="shield">✓</div>
+        <strong>Think before you share.</strong>
+        <p>Pause, verify, and check multiple reliable sources.</p>
+        <span class="version">EDITION 1.0 · SCHOOL PROJECT</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">T</span> truthcheck<span class="brand-dot">.</span></div>
+        <div class="top-note"><span class="live-dot"></span> EDUCATIONAL CREDIBILITY TOOL</div>
+        <div class="top-right"><span class="top-avatar">TC</span><span>Student workspace</span></div>
+      </header>
+
+      <section id="analyzerView" class="view active-view">
+        <div class="hero">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> DIGITAL LITERACY • MEDIA AWARENESS</div>
+            <h1>Separate the facts<br><span>from the noise.</span></h1>
+            <p class="hero-copy">Review a news headline or article for common credibility warning signs. Make smarter decisions before sharing information.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="art-card"><div class="art-card-top"><span></span><span></span><span></span></div><div class="art-lines"><i></i><i></i><i></i></div><div class="art-check">✓</div></div>
+            <div class="floating-tag tag-one">SOURCE CHECK</div><div class="floating-tag tag-two">FACT FIRST</div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel input-panel">
+            <div class="panel-heading"><div><span class="step">01</span><h2>Submit a news story</h2></div><span class="optional">TEXT ANALYSIS</span></div>
+            <label for="newsTitle">Headline <span>OPTIONAL</span></label>
+            <input id="newsTitle" type="text" maxlength="180" placeholder="Paste the news headline here..." />
+            <label for="newsText">Article text <span>RECOMMENDED</span></label>
+            <textarea id="newsText" maxlength="12000" placeholder="Paste the article or a news claim you want to review..."></textarea>
+            <div class="input-meta"><span id="charCount">0 / 12,000 characters</span><button id="demoBtn" class="text-button" type="button">Try sample story ↗</button></div>
+            <div class="action-row"><button id="analyzeBtn" class="primary-btn" type="button"><span>✦</span> Analyze credibility <b>→</b></button><button id="clearBtn" class="secondary-btn" type="button">Clear</button></div>
+            <p class="privacy-note"><span>▣</span> Your text is analysed locally in this browser and is not uploaded.</p>
+          </section>
+
+          <section class="panel result-panel">
+            <div class="panel-heading"><div><span class="step">02</span><h2>Analysis report</h2></div><span class="report-status" id="reportStatus">AWAITING INPUT</span></div>
+            <div id="emptyState" class="empty-state">
+              <div class="empty-icon">◎</div>
+              <h3>Your report will appear here</h3>
+              <p>Submit a headline or article to see a credibility indicator and the signals found in the text.</p>
+              <div class="empty-checks"><span>✓ Language patterns</span><span>✓ Source indicators</span><span>✓ Verification reminders</span></div>
+            </div>
+            <div id="report" class="report hidden">
+              <div class="score-row">
+                <div class="score-ring" id="scoreRing"><div><strong id="scoreValue">--</strong><small>INDICATOR</small></div></div>
+                <div class="score-description"><span class="result-label" id="resultLabel">REVIEW NEEDED</span><h3 id="resultHeading">Analysis complete</h3><p id="resultSummary"></p></div>
+              </div>
+              <div class="signal-heading"><h3>Signals detected</h3><span id="signalCount">0 signals</span></div>
+              <div id="signalsList" class="signals-list"></div>
+              <div class="recommendation"><span class="recommend-icon">✧</span><div><strong>What to do next</strong><p id="nextStep"></p></div></div>
+              <p class="disclaimer">This is a heuristic demonstration, not a fact-checking verdict. A high score does not prove a story is true, and a low score does not prove it is false.</p>
+            </div>
+          </section>
+        </div>
+        <div class="bottom-note"><span>✦</span> A credibility indicator is a starting point—not a final verdict. Always verify with independent, trusted sources.</div>
+      </section>
+
+      <section id="historyView" class="view">
+        <div class="page-heading"><div class="eyebrow">YOUR WORKSPACE</div><h1>Analysis <span>history.</span></h1><p>Review the stories you've analysed in this browser.</p></div>
+        <div class="panel history-panel"><div class="panel-heading"><div><span class="step">↺</span><h2>Recent analyses</h2></div><button id="clearHistory" class="text-button danger-text">Clear history</button></div><div id="historyList" class="history-list"></div></div>
+      </section>
+
+      <section id="guideView" class="view">
+        <div class="page-heading"><div class="eyebrow">MEDIA LITERACY</div><h1>How it <span>works.</span></h1><p>Learn what the demonstration checks—and what it cannot determine.</p></div>
+        <div class="guide-grid">
+          <article class="panel guide-card"><div class="guide-number">01</div><h2>Language patterns</h2><p>Looks for sensational phrases, excessive urgency, and wording that may pressure readers to share before checking.</p></article>
+          <article class="panel guide-card"><div class="guide-number">02</div><h2>Source indicators</h2><p>Checks whether the text mentions named sources, evidence, dates, or links that readers could investigate.</p></article>
+          <article class="panel guide-card"><div class="guide-number">03</div><h2>Verification habits</h2><p>Encourages comparing coverage across independent, reputable outlets and checking the original source.</p></article>
+        </div>
+        <div class="panel limitations"><h2>What this tool cannot do</h2><ul><li>It does not connect to live news databases or search the internet.</li><li>It cannot confirm whether a claim is factually correct.</li><li>It may miss misleading content written in neutral language.</li><li>It may flag legitimate stories that use emotional language.</li></ul><p><strong>Best practice:</strong> Use the report to decide what to verify next—not what to believe.</p></div>
+      </section>
+      <footer>TRUTHCHECK AI <span>·</span> BUILT FOR DIGITAL LITERACY <span>·</span> 2026</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
